@@ -260,12 +260,18 @@ const getData = async (): Promise<Payment[]> => {
 
 const PaymentsPage = async () => {
   const data = await getData();
+
   return (
-    <div className="">
-      <div className="mb-8 px-4 py-2 bg-secondary rounded-md">
-        <h1 className="font-semibold">All Payments</h1>
+    <div className="px-2 sm:px-4 md:px-6">
+      <div className="mb-4 sm:mb-6 md:mb-8 px-3 sm:px-4 py-2 bg-secondary rounded-md">
+        <h1 className="text-sm sm:text-base md:text-lg font-semibold">
+          All Payments
+        </h1>
       </div>
-      <DataTable columns={columns} data={data}/>
+
+      <div className="w-full overflow-x-auto">
+        <DataTable columns={columns} data={data} />
+      </div>
     </div>
   );
 };
